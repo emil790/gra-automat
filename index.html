@@ -1,103 +1,132 @@
+html
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agama Brodata — Wszystko co musisz wiedzieć</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<title>🦎 Agama Brodata — Poradnik dla dzieci!</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
 <style>
   :root {
-    --orange: #E8621A;
-    --orange-light: #FDF0E8;
-    --orange-mid: #F5A265;
-    --sand: #F7F0E6;
-    --sand-dark: #E8DCC8;
-    --brown: #6B4226;
-    --dark: #1A1208;
-    --text: #2C1A0E;
-    --text-muted: #7A5C40;
-    --green: #4A7C3F;
-    --green-light: #EBF5E8;
-    --red: #C0392B;
-    --red-light: #FDECEA;
-    --blue: #2E6DA4;
-    --blue-light: #E8F2FC;
-    --yellow: #D4A017;
-    --yellow-light: #FDF8E1;
+    --orange: #FF6B2B;
+    --orange-light: #FFF0E8;
+    --yellow: #FFD93D;
+    --yellow-dark: #F0C020;
+    --green: #4CAF50;
+    --green-light: #E8F5E9;
+    --blue: #2196F3;
+    --blue-light: #E3F2FD;
+    --purple: #9C27B0;
+    --purple-light: #F3E5F5;
+    --pink: #E91E8C;
+    --pink-light: #FCE4EC;
+    --red: #F44336;
+    --red-light: #FFEBEE;
+    --teal: #009688;
+    --bg: #FFF8F0;
+    --dark: #2D1B00;
+    --text: #3D2800;
+    --muted: #8B6840;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'DM Sans', sans-serif;
-    background-color: var(--sand);
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
     color: var(--text);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 10% 20%, rgba(255,107,43,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(76,175,80,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(255,217,61,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
   }
 
   /* HERO */
   .hero {
-    background: linear-gradient(135deg, #1A1208 0%, #4A2A10 60%, #8B4513 100%);
-    color: #fff;
-    padding: 80px 24px 60px;
+    background: linear-gradient(135deg, #FF6B2B 0%, #FF9500 40%, #FFD93D 100%);
+    padding: 60px 24px 80px;
     text-align: center;
     position: relative;
     overflow: hidden;
+    clip-path: ellipse(100% 90% at 50% 10%);
+    padding-bottom: 100px;
   }
+
   .hero::before {
-    content: '';
+    content: '🌵🏜️🌵';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 70% 50%, rgba(232,98,26,0.25) 0%, transparent 60%);
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 40px;
+    opacity: 0.4;
   }
-  .hero-emoji {
-    font-size: 80px;
+
+  .stars {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    font-size: 20px;
+    animation: twinkle 2s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100% { opacity:0.3; transform: scale(1); }
+    50% { opacity:1; transform: scale(1.3); }
+  }
+
+  .hero-lizard {
+    font-size: 100px;
     display: block;
-    margin-bottom: 16px;
-    filter: drop-shadow(0 0 30px rgba(232,98,26,0.6));
-    animation: float 3s ease-in-out infinite;
+    animation: bounce 1s ease-in-out infinite alternate;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
   }
-  @keyframes float {
-    0%,100% { transform: translateY(0px) rotate(-3deg); }
-    50% { transform: translateY(-12px) rotate(3deg); }
+  @keyframes bounce {
+    from { transform: translateY(0) rotate(-5deg); }
+    to { transform: translateY(-15px) rotate(5deg); }
   }
+
   .hero h1 {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.2rem, 6vw, 4rem);
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1.1;
-    position: relative;
-  }
-  .hero h1 span { color: var(--orange-mid); }
-  .hero p {
-    margin-top: 16px;
-    font-size: 1.1rem;
-    color: rgba(255,255,255,0.75);
-    max-width: 500px;
-    margin-left: auto;
-    margin-right: auto;
-    position: relative;
-  }
-  .badge {
-    display: inline-block;
-    background: var(--orange);
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
     color: #fff;
-    font-size: 12px;
-    font-weight: 500;
-    padding: 4px 12px;
-    border-radius: 99px;
-    margin-bottom: 16px;
-    text-transform: uppercase;
+    text-shadow: 3px 3px 0 rgba(0,0,0,0.15), 0 6px 20px rgba(0,0,0,0.2);
+    margin: 10px 0;
     letter-spacing: 1px;
-    position: relative;
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 700;
+    background: rgba(255,255,255,0.25);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 99px;
+    margin-top: 10px;
   }
 
   /* NAV */
   nav {
     background: var(--dark);
-    padding: 0 24px;
+    padding: 8px 16px;
     display: flex;
     gap: 4px;
     overflow-x: auto;
@@ -106,763 +135,1101 @@
     position: sticky;
     top: 0;
     z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
   }
   nav a {
-    color: rgba(255,255,255,0.65);
+    color: rgba(255,255,255,0.8);
     text-decoration: none;
     font-size: 13px;
-    font-weight: 500;
-    padding: 14px 14px;
-    transition: color 0.2s;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 99px;
+    transition: all 0.2s;
     white-space: nowrap;
   }
-  nav a:hover { color: var(--orange-mid); }
+  nav a:hover {
+    background: var(--orange);
+    color: #fff;
+    transform: translateY(-2px);
+  }
 
   /* MAIN */
-  main { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  main { max-width: 950px; margin: 0 auto; padding: 0 20px 80px; position: relative; z-index: 1; }
 
-  section { margin-top: 60px; }
-  section:first-child { margin-top: 50px; }
+  section { margin-top: 70px; }
 
-  h2 {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: var(--dark);
-    margin-bottom: 20px;
+  /* SECTION HEADER */
+  .section-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
+    margin-bottom: 28px;
   }
-  h2 .icon { font-size: 1.6rem; }
+  .section-emoji {
+    font-size: 3rem;
+    background: var(--yellow);
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--dark);
+    line-height: 1.1;
+  }
 
   h3 {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--brown);
-    margin-bottom: 10px;
-    margin-top: 24px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: var(--orange);
+    margin: 28px 0 12px;
   }
 
-  p { margin-bottom: 12px; color: var(--text); }
+  p { margin-bottom: 14px; }
 
-  /* CARDS */
+  /* FUN CARDS */
   .card {
     background: #fff;
-    border-radius: 16px;
+    border-radius: 24px;
     padding: 24px;
     margin-bottom: 16px;
-    border: 1.5px solid var(--sand-dark);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.08), 0 8px 24px rgba(0,0,0,0.06);
+    border: 3px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
   }
-  .card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  .card.accent-orange { border-left: 4px solid var(--orange); }
-  .card.accent-green { border-left: 4px solid var(--green); }
-  .card.accent-blue { border-left: 4px solid var(--blue); }
-  .card.accent-red { border-left: 4px solid var(--red); }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 8px 0 rgba(0,0,0,0.08), 0 16px 32px rgba(0,0,0,0.08); }
 
-  /* FACT BOX */
-  .fact-box {
-    background: var(--orange-light);
-    border: 1.5px solid var(--orange-mid);
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin: 24px 0;
-  }
-  .fact-box .label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--orange);
-    margin-bottom: 8px;
-  }
-  .fact-box p { margin: 0; color: var(--brown); font-style: italic; }
+  .card.orange { border-color: var(--orange); background: linear-gradient(135deg, #fff 0%, #FFF5F0 100%); }
+  .card.green { border-color: var(--green); background: linear-gradient(135deg, #fff 0%, #F0FFF0 100%); }
+  .card.blue { border-color: var(--blue); background: linear-gradient(135deg, #fff 0%, #F0F8FF 100%); }
+  .card.purple { border-color: var(--purple); background: linear-gradient(135deg, #fff 0%, #F8F0FF 100%); }
+  .card.pink { border-color: var(--pink); background: linear-gradient(135deg, #fff 0%, #FFF0F8 100%); }
+  .card.yellow { border-color: var(--yellow-dark); background: linear-gradient(135deg, #fff 0%, #FFFBF0 100%); }
+  .card.teal { border-color: var(--teal); background: linear-gradient(135deg, #fff 0%, #F0FFFD 100%); }
+  .card.red { border-color: var(--red); background: linear-gradient(135deg, #fff 0%, #FFF5F5 100%); }
 
-  /* WARNING */
-  .warning {
-    background: var(--red-light);
-    border: 1.5px solid #E07070;
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin: 20px 0;
-  }
-  .warning .w-title {
-    font-weight: 700;
-    color: var(--red);
-    margin-bottom: 8px;
-    font-size: 1rem;
-  }
-  .warning p { margin: 0; color: #7A2020; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 
-  .tip {
-    background: var(--green-light);
-    border: 1.5px solid #8BC88A;
-    border-radius: 14px;
-    padding: 20px 24px;
-    margin: 20px 0;
-  }
-  .tip .t-title { font-weight: 700; color: var(--green); margin-bottom: 8px; }
-  .tip p { margin: 0; color: #2A5A25; }
+  .card h3 { margin-top: 0; font-size: 1.2rem; }
 
-  /* STATS STRIP */
+  /* STATS */
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-    margin: 24px 0;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
   }
   .stat {
     background: #fff;
-    border-radius: 14px;
-    padding: 16px;
+    border-radius: 20px;
+    padding: 20px 16px;
     text-align: center;
-    border: 1.5px solid var(--sand-dark);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+    transition: transform 0.2s;
   }
+  .stat:hover { transform: scale(1.05) rotate(-1deg); }
+  .stat:nth-child(1) { border-top: 5px solid var(--orange); }
+  .stat:nth-child(2) { border-top: 5px solid var(--green); }
+  .stat:nth-child(3) { border-top: 5px solid var(--blue); }
+  .stat:nth-child(4) { border-top: 5px solid var(--purple); }
   .stat .num {
-    font-family: 'Syne', sans-serif;
-    font-size: 1.8rem;
-    font-weight: 800;
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
     color: var(--orange);
     display: block;
+    line-height: 1;
   }
-  .stat .desc {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 2px;
-  }
+  .stat:nth-child(2) .num { color: var(--green); }
+  .stat:nth-child(3) .num { color: var(--blue); }
+  .stat:nth-child(4) .num { color: var(--purple); }
+  .stat .label { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 700; }
 
-  /* LIST STYLED */
-  .checklist { list-style: none; padding: 0; }
-  .checklist li {
-    padding: 8px 0 8px 32px;
-    position: relative;
-    color: var(--text);
-    border-bottom: 1px solid var(--sand-dark);
+  /* FUN FACT */
+  .fun-fact {
+    background: linear-gradient(135deg, var(--yellow) 0%, #FFB800 100%);
+    border-radius: 24px;
+    padding: 24px 28px;
+    margin: 28px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.12);
   }
-  .checklist li:last-child { border-bottom: none; }
-  .checklist li::before {
-    content: '✓';
-    position: absolute;
-    left: 0;
-    color: var(--green);
-    font-weight: 700;
+  .fun-fact .ff-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .fun-fact .ff-content { flex: 1; }
+  .fun-fact .ff-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(0,0,0,0.5);
+    margin-bottom: 6px;
   }
+  .fun-fact p { color: var(--dark); font-weight: 700; margin: 0; font-size: 1.05rem; }
 
-  .xlist { list-style: none; padding: 0; }
-  .xlist li {
-    padding: 8px 0 8px 32px;
-    position: relative;
-    color: var(--text);
-    border-bottom: 1px solid #FADADA;
+  /* WARNING */
+  .warning {
+    background: linear-gradient(135deg, #FFF0F0 0%, #FFE0E0 100%);
+    border: 3px solid var(--red);
+    border-radius: 24px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
   }
-  .xlist li:last-child { border-bottom: none; }
-  .xlist li::before {
-    content: '✗';
-    position: absolute;
-    left: 0;
-    color: var(--red);
-    font-weight: 700;
+  .warning-icon { font-size: 2rem; flex-shrink: 0; }
+  .warning h4 { color: var(--red); font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 6px; }
+  .warning p { margin: 0; color: #8B0000; }
+
+  .tip {
+    background: linear-gradient(135deg, #F0FFF4 0%, #E0FFE8 100%);
+    border: 3px solid var(--green);
+    border-radius: 24px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
   }
+  .tip-icon { font-size: 2rem; flex-shrink: 0; }
+  .tip h4 { color: var(--green); font-family: 'Fredoka One', cursive; font-size: 1.2rem; margin-bottom: 6px; }
+  .tip p { margin: 0; color: #1B5E20; }
+
+  /* TERRARIUM */
+  .terrarium-box {
+    background: linear-gradient(180deg, #0D2B0D 0%, #1A4A1A 100%);
+    border-radius: 28px;
+    padding: 28px;
+    margin: 24px 0;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.2), 0 16px 40px rgba(0,0,0,0.2);
+    border: 4px solid #4CAF50;
+  }
+  .terr-title {
+    font-family: 'Fredoka One', cursive;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .terr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .terr-zone {
+    border-radius: 18px;
+    padding: 20px;
+  }
+  .terr-hot {
+    background: linear-gradient(135deg, rgba(255,107,43,0.4) 0%, rgba(255,149,0,0.3) 100%);
+    border: 2px solid rgba(255,107,43,0.6);
+  }
+  .terr-cold {
+    background: linear-gradient(135deg, rgba(33,150,243,0.4) 0%, rgba(0,188,212,0.3) 100%);
+    border: 2px solid rgba(33,150,243,0.6);
+  }
+  .zone-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+  .terr-hot .zone-name { color: #FFB74D; }
+  .terr-cold .zone-name { color: #81D4FA; }
+  .zone-temp {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+  }
+  .terr-hot .zone-temp { color: #FF8A65; }
+  .terr-cold .zone-temp { color: #64B5F6; }
+  .terr-zone p { font-size: 12px; color: rgba(255,255,255,0.7); margin: 6px 0 0; }
+  .terr-bottom {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .terr-info {
+    background: rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+  }
+  .terr-info .ti-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+  .terr-info .ti-val { font-family: 'Fredoka One', cursive; color: #A5D6A7; font-size: 1rem; margin-top: 3px; }
 
   /* TABLE */
-  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  .table-wrap { overflow-x: auto; margin: 20px 0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 0 rgba(0,0,0,0.08); }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th {
     background: var(--dark);
     color: #fff;
-    padding: 10px 14px;
+    padding: 14px 16px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
     text-align: left;
-    font-family: 'Syne', sans-serif;
+  }
+  td { padding: 12px 16px; }
+  tr:nth-child(even) td { background: #FFF8F0; }
+  tr:nth-child(odd) td { background: #fff; }
+  tr:hover td { background: var(--yellow); transition: background 0.15s; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 10px 0 10px 40px;
+    position: relative;
+    border-bottom: 2px dashed #E8DCC8;
+    font-weight: 600;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '✅';
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+  }
+
+  .xlist { list-style: none; padding: 0; }
+  .xlist li {
+    padding: 10px 0 10px 40px;
+    position: relative;
+    border-bottom: 2px dashed #FFCDD2;
+    font-weight: 600;
+  }
+  .xlist li:last-child { border-bottom: none; }
+  .xlist li::before {
+    content: '❌';
+    position: absolute;
+    left: 0;
+    font-size: 1.2rem;
+  }
+
+  /* FOOD SECTION */
+  .food-box {
+    background: #fff;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+  }
+  .food-box h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+  }
+  .food-box.yes { border: 3px solid var(--green); }
+  .food-box.yes h4 { color: var(--green); }
+  .food-box.no { border: 3px solid var(--red); }
+  .food-box.no h4 { color: var(--red); }
+  .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+
+  /* BEHAVIOR SIGNALS */
+  .signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+  .signal {
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .signal:hover { transform: scale(1.05) rotate(-2deg); }
+  .signal .sig-emoji { font-size: 2.5rem; display: block; margin-bottom: 8px; }
+  .signal .sig-name { font-family: 'Fredoka One', cursive; font-size: 1.1rem; margin-bottom: 6px; }
+  .signal .sig-desc { font-size: 13px; font-weight: 600; }
+  .signal.s1 { background: linear-gradient(135deg, #FFF9C4, #FFE082); }
+  .signal.s2 { background: linear-gradient(135deg, #FCE4EC, #F48FB1); }
+  .signal.s3 { background: linear-gradient(135deg, #E8F5E9, #A5D6A7); }
+  .signal.s4 { background: linear-gradient(135deg, #EDE7F6, #CE93D8); }
+
+  /* DAY SCHEDULE */
+  .schedule {
+    display: flex;
+    gap: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    margin: 20px 0;
+  }
+  .sched-block {
+    flex: 1;
+    padding: 16px 10px;
+    text-align: center;
+    font-size: 12px;
     font-weight: 700;
   }
-  td { padding: 10px 14px; border-bottom: 1px solid var(--sand-dark); }
-  tr:nth-child(even) td { background: #fff; }
-  tr:nth-child(odd) td { background: var(--sand); }
+  .sched-block .sb-time { font-family: 'Fredoka One', cursive; font-size: 13px; margin-bottom: 4px; }
+  .sched-block .sb-icon { font-size: 1.5rem; display: block; margin-bottom: 3px; }
+  .sched-block .sb-name { font-size: 11px; color: rgba(255,255,255,0.85); }
+  .sb-sleep { background: #1A1A3E; }
+  .sb-wake { background: #4527A0; }
+  .sb-bask { background: #E65100; }
+  .sb-active { background: #2E7D32; }
+  .sb-rest { background: #BF360C; }
 
-  /* TERARIUM DIAGRAM */
-  .terrarium {
-    background: #1A2E1A;
-    border-radius: 20px;
-    padding: 32px 24px 24px;
-    margin: 24px 0;
-    color: #fff;
-    position: relative;
+  /* QUIZ SECTION */
+  .quiz-wrapper {
+    background: linear-gradient(135deg, #1A0A3E 0%, #2D1B69 100%);
+    border-radius: 32px;
+    padding: 36px 32px;
+    margin: 28px 0;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.25), 0 20px 60px rgba(29,0,100,0.3);
+    border: 3px solid rgba(255,255,255,0.1);
+  }
+
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .quiz-header .quiz-icon { font-size: 3rem; display: block; animation: spin 3s linear infinite; }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  .quiz-header h3 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--yellow);
+    font-size: 2rem;
+    margin-top: 10px;
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.15);
+    border-radius: 99px;
+    height: 12px;
+    margin-bottom: 24px;
     overflow: hidden;
   }
-  .terrarium-title {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    font-size: 14px;
-    text-align: center;
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--yellow), var(--orange));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  .q-number {
+    font-size: 13px;
     color: rgba(255,255,255,0.5);
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 24px;
+    text-align: center;
+    margin-bottom: 12px;
   }
-  .terr-layout {
+
+  .q-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.3;
+  }
+
+  .q-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+    margin-bottom: 20px;
   }
-  .terr-zone {
-    border-radius: 12px;
-    padding: 16px;
-    font-size: 13px;
-  }
-  .terr-hot { background: rgba(232,98,26,0.25); border: 1px solid rgba(232,98,26,0.4); }
-  .terr-cold { background: rgba(46,109,164,0.25); border: 1px solid rgba(46,109,164,0.4); }
-  .terr-zone .zone-label { font-weight: 700; margin-bottom: 6px; font-size: 14px; }
-  .terr-hot .zone-label { color: #F5A265; }
-  .terr-cold .zone-label { color: #7AB8E8; }
-  .terr-zone .zone-temp { font-size: 22px; font-family: 'Syne', sans-serif; font-weight: 800; }
-  .terr-hot .zone-temp { color: #F5A265; }
-  .terr-cold .zone-temp { color: #7AB8E8; }
-  .terr-zone p { font-size: 12px; color: rgba(255,255,255,0.65); margin: 4px 0 0; }
-  .terr-bottom {
-    margin-top: 12px;
-    background: rgba(74,124,63,0.25);
-    border: 1px solid rgba(74,124,63,0.4);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 13px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .terr-bottom span { color: #A8D5A2; font-size: 12px; }
 
-  /* ACTIVITY METER */
-  .activity-bar { margin: 16px 0; }
-  .activity-bar .ab-label { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
-  .ab-track { background: var(--sand-dark); border-radius: 99px; height: 10px; overflow: hidden; }
-  .ab-fill { height: 100%; border-radius: 99px; }
-
-  /* BEHAVIOR PHASES */
-  .phases { display: flex; gap: 0; margin: 24px 0; }
-  .phase { flex: 1; padding: 16px 12px; text-align: center; font-size: 12px; }
-  .phase:first-child { border-radius: 12px 0 0 12px; }
-  .phase:last-child { border-radius: 0 12px 12px 0; }
-  .phase .ph-time { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
-  .phase .ph-name { font-size: 11px; color: rgba(255,255,255,0.75); }
-  .ph-sleep { background: #1A2040; }
-  .ph-wake { background: #5B3A8A; }
-  .ph-active { background: #E8621A; }
-  .ph-bask { background: #F5A265; }
-  .ph-rest { background: #B07030; }
-  .ph-sleep2 { background: #1A2040; }
-
-  /* QUIZ */
-  .quiz-card {
-    background: var(--dark);
+  .q-btn {
+    background: rgba(255,255,255,0.1);
+    border: 2.5px solid rgba(255,255,255,0.2);
     color: #fff;
-    border-radius: 20px;
-    padding: 30px;
-    margin: 30px 0;
-  }
-  .quiz-card h3 { color: var(--orange-mid); margin-top: 0; }
-  .quiz-q { font-size: 1.1rem; margin-bottom: 20px; }
-  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .quiz-btn {
-    background: rgba(255,255,255,0.08);
-    border: 1.5px solid rgba(255,255,255,0.15);
-    color: #fff;
-    border-radius: 10px;
-    padding: 12px 16px;
+    border-radius: 16px;
+    padding: 16px 18px;
     cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
-    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
     text-align: left;
+    transition: all 0.2s;
+    line-height: 1.3;
   }
-  .quiz-btn:hover { background: rgba(232,98,26,0.25); border-color: var(--orange); }
-  .quiz-btn.correct { background: rgba(74,124,63,0.4); border-color: #4A7C3F; }
-  .quiz-btn.wrong { background: rgba(192,57,43,0.4); border-color: var(--red); }
-  .quiz-feedback { margin-top: 16px; padding: 12px 16px; border-radius: 10px; font-size: 14px; display: none; }
-  .quiz-feedback.show { display: block; }
-  .quiz-feedback.ok { background: rgba(74,124,63,0.3); color: #A8D5A2; }
-  .quiz-feedback.nope { background: rgba(192,57,43,0.3); color: #F5A2A2; }
-  .quiz-next {
-    margin-top: 16px;
-    background: var(--orange);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 14px;
+  .q-btn:hover:not(:disabled) {
+    background: rgba(255,217,61,0.25);
+    border-color: var(--yellow);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  }
+  .q-btn.correct {
+    background: rgba(76,175,80,0.4) !important;
+    border-color: #4CAF50 !important;
+    box-shadow: 0 0 20px rgba(76,175,80,0.4) !important;
+    animation: correct-bounce 0.5s ease;
+  }
+  .q-btn.wrong {
+    background: rgba(244,67,54,0.4) !important;
+    border-color: #F44336 !important;
+  }
+  @keyframes correct-bounce {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .q-feedback {
+    border-radius: 16px;
+    padding: 16px 20px;
     display: none;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
   }
-  .quiz-next.show { display: inline-block; }
-  #quiz-score {
+  .q-feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .q-feedback.ok {
+    background: rgba(76,175,80,0.3);
+    color: #A5D6A7;
+    border: 2px solid rgba(76,175,80,0.5);
+  }
+  .q-feedback.nope {
+    background: rgba(244,67,54,0.3);
+    color: #FFCDD2;
+    border: 2px solid rgba(244,67,54,0.5);
+  }
+
+  .q-next {
+    display: none;
+    margin: 16px auto 0;
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--dark);
+    border: none;
+    border-radius: 16px;
+    padding: 14px 32px;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  }
+  .q-next:hover { transform: translateY(-3px); box-shadow: 0 7px 0 rgba(0,0,0,0.2); }
+  .q-next.show { display: block; }
+
+  .quiz-score {
+    display: none;
     text-align: center;
     padding: 20px;
-    display: none;
-    font-family: 'Syne', sans-serif;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--orange-mid);
+    animation: fadeIn 0.5s ease;
   }
+  .quiz-score .score-emoji { font-size: 5rem; display: block; margin-bottom: 16px; }
+  .quiz-score .score-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--yellow);
+    margin-bottom: 8px;
+  }
+  .quiz-score .score-desc { color: rgba(255,255,255,0.7); font-size: 1rem; margin-bottom: 20px; }
+  .quiz-restart {
+    background: linear-gradient(135deg, var(--yellow), var(--orange));
+    color: var(--dark);
+    border: none;
+    border-radius: 16px;
+    padding: 14px 32px;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    transition: all 0.2s;
+  }
+  .quiz-restart:hover { transform: translateY(-3px); }
+
+  /* TAMING STEPS */
+  .taming-steps { margin: 20px 0; }
+  .tame-step {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .tame-step:nth-child(1) { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+  .tame-step:nth-child(2) { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+  .tame-step:nth-child(3) { background: linear-gradient(135deg, #FFF8E1, #FFECB3); }
+  .tame-step:nth-child(4) { background: linear-gradient(135deg, #FCE4EC, #F8BBD9); }
+  .tame-step .step-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.7);
+    flex-shrink: 0;
+  }
+  .tame-step .step-text { flex: 1; font-size: 15px; }
+  .tame-step .step-icon { font-size: 1.8rem; flex-shrink: 0; }
 
   /* TWO COL */
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 600px) {
+
+  @media (max-width: 640px) {
     .two-col { grid-template-columns: 1fr; }
-    .quiz-options { grid-template-columns: 1fr; }
-    .terr-layout { grid-template-columns: 1fr; }
-    .phases { flex-wrap: wrap; }
-    .phase { flex: 0 0 33%; }
+    .q-options { grid-template-columns: 1fr; }
+    .terr-grid { grid-template-columns: 1fr; }
+    .schedule { flex-wrap: wrap; }
+    .sched-block { flex: 0 0 33%; }
+    .terr-bottom { grid-template-columns: 1fr; }
+    .food-grid { grid-template-columns: 1fr; }
   }
 
   /* FOOTER */
   footer {
     background: var(--dark);
-    color: rgba(255,255,255,0.5);
+    color: rgba(255,255,255,0.6);
     text-align: center;
-    padding: 30px;
-    font-size: 13px;
-    margin-top: 80px;
+    padding: 40px 20px;
+    font-size: 14px;
+    font-weight: 600;
   }
-  footer strong { color: var(--orange-mid); }
+  footer .footer-emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
 
-  .section-divider {
-    width: 50px;
-    height: 4px;
-    background: var(--orange);
-    border-radius: 99px;
-    margin-bottom: 20px;
+  /* DECORATIVE DOTS */
+  .dots-divider {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 40px 0 0;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    animation: dot-bounce 1.4s ease-in-out infinite;
+  }
+  .dot:nth-child(1) { background: var(--orange); animation-delay: 0s; }
+  .dot:nth-child(2) { background: var(--yellow); animation-delay: 0.2s; }
+  .dot:nth-child(3) { background: var(--green); animation-delay: 0.4s; }
+  .dot:nth-child(4) { background: var(--blue); animation-delay: 0.6s; }
+  .dot:nth-child(5) { background: var(--purple); animation-delay: 0.8s; }
+  @keyframes dot-bounce {
+    0%,80%,100% { transform: scale(1); }
+    40% { transform: scale(1.5); }
   }
 </style>
 </head>
 <body>
 
+<!-- HERO -->
 <div class="hero">
-  <span class="hero-emoji">🦎</span>
-  <span class="badge">Pełny poradnik</span>
-  <h1>Agama <span>Brodata</span></h1>
-  <p>Wszystko co musisz wiedzieć o jednym z najfajniejszych gadów na świecie</p>
+  <div class="stars">
+    <div class="star" style="top:10%;left:5%;animation-delay:0s">✨</div>
+    <div class="star" style="top:20%;right:8%;animation-delay:0.5s">⭐</div>
+    <div class="star" style="top:60%;left:3%;animation-delay:1s">🌟</div>
+    <div class="star" style="top:70%;right:5%;animation-delay:0.3s">✨</div>
+    <div class="star" style="top:15%;left:25%;animation-delay:0.8s">⭐</div>
+    <div class="star" style="top:40%;right:15%;animation-delay:1.2s">🌟</div>
+  </div>
+  <span class="hero-lizard">🦎</span>
+  <h1>Agama Brodata!</h1>
+  <div class="hero-sub">🌟 Poradnik dla małych miłośników gadów 🌟</div>
 </div>
 
+<!-- NAV -->
 <nav>
-  <a href="#ogolnie">Ogólnie</a>
-  <a href="#terrarium">Terrarium</a>
-  <a href="#jedzenie">Jedzenie</a>
-  <a href="#zdrowie">Zdrowie</a>
-  <a href="#zachowanie">Zachowanie</a>
-  <a href="#hodowla">Hodowla</a>
-  <a href="#quiz">Quiz</a>
+  <a href="#ogolnie">🌍 Kim jest?</a>
+  <a href="#terrarium">🏠 Dom</a>
+  <a href="#jedzenie">🥗 Jedzenie</a>
+  <a href="#zdrowie">💊 Zdrowie</a>
+  <a href="#zachowanie">🧠 Zachowanie</a>
+  <a href="#hodowla">📋 Zakup</a>
+  <a href="#quiz">🎯 Quiz!</a>
 </nav>
 
 <main>
 
-  <!-- SEKCJA 1: OGOLNIE -->
-  <section id="ogolnie">
-    <div class="section-divider"></div>
-    <h2><span class="icon">🌍</span> Kim jest agama brodata?</h2>
-    <p>Agama brodata (<em>Pogona vitticeps</em>) to jeden z najpopularniejszych gadów na świecie — i nie bez powodu! To jaszczurka z Australii, spokojna, ciekawska i naprawdę lubi kontakt z ludźmi. Idealna dla początkujących właścicieli.</p>
+<!-- SEKCJA 1 -->
+<section id="ogolnie">
+  <div class="section-header">
+    <div class="section-emoji">🌍</div>
+    <h2>Kim jest agama brodata?</h2>
+  </div>
 
-    <div class="stats">
-      <div class="stat"><span class="num">60 cm</span><div class="desc">Maksymalna długość ciała</div></div>
-      <div class="stat"><span class="num">10–15 lat</span><div class="desc">Długość życia</div></div>
-      <div class="stat"><span class="num">300–600 g</span><div class="desc">Waga dorosłego osobnika</div></div>
-      <div class="stat"><span class="num">2019</span><div class="desc">Rok, w którym stała się #1 gatunkiem</div></div>
+  <p>Agama brodata (<em>Pogona vitticeps</em>) to jedna z <strong>najfajniejszych jaszczurek na świecie</strong>! 🎉 Pochodzi z gorącej Australii, jest spokojna, ciekawska i uwielbia towarzystwo ludzi. To idealny gad dla każdego, kto chce mieć niezwykłego zwierzaka!</p>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="num">60 cm</span>
+      <div class="label">Maksymalna długość</div>
     </div>
+    <div class="stat">
+      <span class="num">15 lat</span>
+      <div class="label">Może tyle żyć!</div>
+    </div>
+    <div class="stat">
+      <span class="num">500 g</span>
+      <div class="label">Waga dorosłej</div>
+    </div>
+    <div class="stat">
+      <span class="num">#1</span>
+      <div class="label">Najpopularniejszy gad</div>
+    </div>
+  </div>
 
-    <div class="card-grid">
-      <div class="card accent-orange">
-        <h3>🌏 Skąd pochodzi?</h3>
-        <p>Z suchych, półpustynnych terenów centralnej Australii. Żyje tam gdzie upały, mało wody i dużo piasku. Dlatego potrzebuje specjalnych warunków w terrarium.</p>
+  <div class="card-grid">
+    <div class="card orange">
+      <h3>🌏 Skąd pochodzi?</h3>
+      <p>Z suchych, gorących pustynnych terenów w centrum Australii! Tam jest bardzo gorąco, mało wody i dużo piasku. Dlatego potrzebuje specjalnego terrarium z lampami!</p>
+    </div>
+    <div class="card blue">
+      <h3>🎭 Dlaczego "brodata"?</h3>
+      <p>Pod szyją ma fałd skóry z ostrymi kolcami — wygląda jak broda! 😄 Kiedy jest przestraszona lub szuka partnera, ta "broda" napompowuje się i ciemnieje aż do czerni!</p>
+    </div>
+    <div class="card purple">
+      <h3>🦎 Czy boli jej oderwanie ogona?</h3>
+      <p><strong>NIE!</strong> W odróżnieniu od innych jaszczurek — agama brodata NIE może oderwać ogona! Jej ogon jest stały, więc trzeba go bardzo ostrożnie trzymać!</p>
+    </div>
+    <div class="card green">
+      <h3>😊 Czy polubi mnie?</h3>
+      <p>Tak! Agamy brodatę to jedne z najłagodniejszych gadów. Z cierpliwością można je oswoić i będą siedzieć spokojnie na ręku, ramieniu, a nawet na głowie! 😂</p>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="ff-icon">🤯</div>
+    <div class="ff-content">
+      <div class="ff-label">Wow, naprawdę?!</div>
+      <p>Agamy brodatę zmieniają kolor ciała! Jasny kolor = jest ciepła i szczęśliwa 😊. Ciemny/czarny kolor = jest zimna lub zestresowana 😰. To jak termometr i indicator nastroju w jednym!</p>
+    </div>
+  </div>
+
+  <h3>🎨 Różne kolory i odmiany</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Odmiana</th><th>Jak wygląda</th><th>Popularność</th></tr>
+      <tr><td>🟤 Normalna</td><td>Brązowo-szara, naturalne wzory</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>🟡 Citrus/Hypo</td><td>Żółto-pomarańczowa, śliczna!</td><td>⭐⭐⭐⭐⭐</td></tr>
+      <tr><td>🦎 Leatherback</td><td>Gładka skóra, brak kolców</td><td>⭐⭐⭐⭐</td></tr>
+      <tr><td>⚪ Zero</td><td>Brak wzoru, jednolita</td><td>⭐⭐ (rzadka!)</td></tr>
+      <tr><td>🤍 Witblits</td><td>Kremowo-biała jak mleczko</td><td>⭐⭐ (rzadka!)</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="dots-divider">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+
+<!-- SEKCJA 2 -->
+<section id="terrarium">
+  <div class="section-header">
+    <div class="section-emoji">🏠</div>
+    <h2>Terrarium — ich domek</h2>
+  </div>
+
+  <p>Terrarium to najważniejsza rzecz! Agama brodata jest <strong>zmiennotemperaturowa</strong> — to znaczy, że sama musi wybierać ciepłe lub chłodne miejsce żeby regulować temperaturę swojego ciała. Jak prawdziwy termometr! 🌡️</p>
+
+  <div class="terrarium-box">
+    <div class="terr-title">🦎 Jak powinno wyglądać terrarium?</div>
+    <div class="terr-grid">
+      <div class="terr-zone terr-hot">
+        <div class="zone-name">🔥 Strefa GORĄCA</div>
+        <div class="zone-temp">40–45°C</div>
+        <p>Tu jest lampa grzewcza! Agama tutaj bazuje (wygrzewa się) i trawi jedzonko. Bez tej temperatury nie może trawić!</p>
       </div>
-      <div class="card accent-blue">
-        <h3>🎭 Dlaczego "brodata"?</h3>
-        <p>Pod szyją ma fałd skóry z kolcami, który pompuje kiedy jest przestraszona lub w trakcie godów — wygląda jak broda! Może też ciemnieć aż do prawie czarnej.</p>
+      <div class="terr-zone terr-cold">
+        <div class="zone-name">❄️ Strefa CHŁODNA</div>
+        <div class="zone-temp">25–28°C</div>
+        <p>Tu agama odpoczywa gdy jest jej za gorąco. Musi móc się swobodnie przemieszczać między oboma strefami!</p>
       </div>
     </div>
-
-    <div class="fact-box">
-      <div class="label">Ciekawostka!</div>
-      <p>Agamy brodatą potrafią zmieniać kolor ciała w zależności od temperatury, nastroju i zdrowia. Jasny kolor = ciepła i zadowolona. Ciemny/czarny = zimna lub zestresowana.</p>
+    <div class="terr-bottom">
+      <div class="terr-info">
+        <div class="ti-label">Podłoże</div>
+        <div class="ti-val">🪨 Piasek lub kafelek</div>
+      </div>
+      <div class="terr-info">
+        <div class="ti-label">Wilgotność</div>
+        <div class="ti-val">💧 30–40% (sucho!)</div>
+      </div>
+      <div class="terr-info">
+        <div class="ti-label">W nocy</div>
+        <div class="ti-val">🌙 20–22°C</div>
+      </div>
     </div>
+  </div>
 
-    <h3>Odmiany i kolory</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Odmiana</th><th>Wygląd</th><th>Popularność</th></tr>
-        <tr><td>Normalna (wild type)</td><td>Brązowo-szara, naturalne wzory</td><td>Bardzo popularna</td></tr>
-        <tr><td>Citrus/Hypo</td><td>Żółto-pomarańczowa</td><td>Bardzo popularna</td></tr>
-        <tr><td>Leatherback</td><td>Gładka skóra bez kolców</td><td>Popularna</td></tr>
-        <tr><td>Silkback</td><td>Całkowicie gładka jak jedwab</td><td>Rzadka, wymaga opieki</td></tr>
-        <tr><td>Zero</td><td>Brak wzoru, jednolita</td><td>Rzadka i droga</td></tr>
-        <tr><td>Witblits</td><td>Kremowo-biała</td><td>Rzadka</td></tr>
+  <div class="card-grid">
+    <div class="card orange">
+      <h3>📐 Jak duże terrarium?</h3>
+      <table style="width:100%;font-size:14px;border:none;">
+        <tr><td style="padding:5px 0;color:var(--muted);">Małe (do 6 mies.)</td><td style="font-weight:800;">60×40×40 cm</td></tr>
+        <tr><td style="padding:5px 0;color:var(--muted);">Średnie (6-12 mies.)</td><td style="font-weight:800;">90×45×45 cm</td></tr>
+        <tr><td style="padding:5px 0;color:var(--muted);">Dorosła 🏆</td><td style="font-weight:800;">120×60×60 cm!</td></tr>
       </table>
     </div>
-  </section>
-
-  <!-- SEKCJA 2: TERRARIUM -->
-  <section id="terrarium">
-    <div class="section-divider"></div>
-    <h2><span class="icon">🏠</span> Terrarium — ich dom</h2>
-    <p>To najważniejsza rzecz! Agama brodata potrzebuje specjalnych warunków — jest zmiennotemperaturowa, co znaczy że sama reguluje temperaturę ciała korzystając z otoczenia.</p>
-
-    <div class="terrarium">
-      <div class="terrarium-title">Układ terrarium (widok z góry)</div>
-      <div class="terr-layout">
-        <div class="terr-zone terr-hot">
-          <div class="zone-label">🔥 Strefa gorąca</div>
-          <div class="zone-temp">40–45°C</div>
-          <p>Tu jest lampa grzewcza. Agama tu bazuje (wygrzewa się) i trawi jedzenie.</p>
-        </div>
-        <div class="terr-zone terr-cold">
-          <div class="zone-label">❄️ Strefa chłodna</div>
-          <div class="zone-temp">25–28°C</div>
-          <p>Tu agama odpoczywa gdy jest za gorąco. Ważne żeby mogła się ochłodzić.</p>
-        </div>
-      </div>
-      <div class="terr-bottom">
-        <div>
-          <span style="font-size:11px;color:rgba(255,255,255,0.4);">PODŁOŻE</span><br>
-          <span>Piasek terakotowy, kafelek, mata korkowa</span>
-        </div>
-        <div>
-          <span style="font-size:11px;color:rgba(255,255,255,0.4);">WILGOTNOŚĆ</span><br>
-          <span>30–40% — sucho!</span>
-        </div>
-        <div>
-          <span style="font-size:11px;color:rgba(255,255,255,0.4);">NOCA</span><br>
-          <span>20–22°C (możesz gasić lampy)</span>
-        </div>
-      </div>
+    <div class="card blue">
+      <h3>☀️ Lampa UVB — bardzo ważna!</h3>
+      <p>Agama MUSI mieć lampę UVB (10-12% UVB). Bez niej nie produkuje witaminy D3 i zachoruje! Lampa ma świecić <strong>10–12 godzin dziennie</strong>.</p>
     </div>
+  </div>
 
-    <div class="card-grid">
-      <div class="card accent-orange">
-        <h3>📐 Rozmiar terrarium</h3>
-        <table style="width:100%;font-size:13px;">
-          <tr><td style="padding:4px 0;color:var(--text-muted);">Młoda (do 6 mies.)</td><td><strong>60×40×40 cm</strong></td></tr>
-          <tr><td style="padding:4px 0;color:var(--text-muted);">Półdorosła</td><td><strong>90×45×45 cm</strong></td></tr>
-          <tr><td style="padding:4px 0;color:var(--text-muted);">Dorosła</td><td><strong>120×60×60 cm (min!)</strong></td></tr>
-        </table>
-      </div>
-      <div class="card accent-blue">
-        <h3>💡 Oświetlenie UV</h3>
-        <p>Agama MUSI mieć lampę UVB (10–12% UVB). Bez niej nie może produkować witaminy D3 i zachoruje na krzywicę. Lampa działa <strong>10–12 godzin dziennie</strong>.</p>
-      </div>
+  <div class="warning">
+    <div class="warning-icon">⚠️</div>
+    <div>
+      <h4>Uważaj na te błędy!</h4>
+      <p>Nie używaj czerwonych/zielonych lamp nocnych — zakłócają sen agamy! Nie używaj mokrego piasku — to pustynia, nie mokradło! Nie stawiaj terrarium na słońcu przez okno — może się przegrzać!</p>
     </div>
+  </div>
 
-    <div class="warning">
-      <div class="w-title">⚠️ Częste błędy</div>
-      <p>Nie używaj czerwonych/zielonych lampy nocnych — zakłócają sen. Nie stosuj mokrego piasku pustyni — ryzyko wbicia się zanieczyszczeń. Nie stawiaj terrarium na bezpośrednim słońcu przez szybę!</p>
+  <h3>📦 Co musi być w terrarium</h3>
+  <ul class="checklist">
+    <li>🔥 Lampa bazująca (halogen lub ceramiczna) — źródło ciepła</li>
+    <li>☀️ Lampa UVB 10% (np. Arcadia, Exo Terra) — super ważna!</li>
+    <li>🌡️ Dwa termometry — w strefie gorącej i chłodnej</li>
+    <li>💧 Higrometr — mierzy wilgotność powietrza</li>
+    <li>🪨 Skały i korzenie do wspinaczki i bazowania</li>
+    <li>🥣 Miska na wodę (płytka i mała)</li>
+  </ul>
+</section>
+
+<div class="dots-divider">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+
+<!-- SEKCJA 3 -->
+<section id="jedzenie">
+  <div class="section-header">
+    <div class="section-emoji">🥗</div>
+    <h2>Co jedzą agamy?</h2>
+  </div>
+
+  <p>Agamy brodatę są <strong>wszystkożerne</strong> — jedzą i owady, i warzywa! 🐛🥦 Ale im starsza agama, tym więcej warzyw je!</p>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="num">80%</span>
+      <div class="label">🐛 Owady dla małych (do 3 mies.)</div>
     </div>
-
-    <h3>Wyposażenie terrarium</h3>
-    <ul class="checklist">
-      <li>Lampa bazująca (halogen lub ceramiczna) — źródło ciepła</li>
-      <li>Lampa UVB 10% (np. Arcadia, Exo Terra) — witamina D3</li>
-      <li>Termometr (co najmniej dwa — w strefie gorącej i chłodnej)</li>
-      <li>Higrometr — miernik wilgotności</li>
-      <li>Skały i korzenie do wspinaczki i bazowania</li>
-      <li>Kryjówka (ale nie musi jej używać)</li>
-      <li>Miska na wodę (płytka, mała)</li>
-    </ul>
-  </section>
-
-  <!-- SEKCJA 3: JEDZENIE -->
-  <section id="jedzenie">
-    <div class="section-divider"></div>
-    <h2><span class="icon">🥗</span> Co jedzą agamy brodatę?</h2>
-    <p>Agamy brodatę są <strong>wszystkożerne</strong> — jedzą zarówno owady jak i warzywa. Proporcje zmieniają się z wiekiem!</p>
-
-    <div class="stats">
-      <div class="stat"><span class="num">80%</span><div class="desc">Owady dla młodych (do 3 mies.)</div></div>
-      <div class="stat"><span class="num">50/50</span><div class="desc">Mieszanka dla nastolatków</div></div>
-      <div class="stat"><span class="num">70%</span><div class="desc">Warzywa dla dorosłych</div></div>
+    <div class="stat">
+      <span class="num">50/50</span>
+      <div class="label">Mieszanka dla nastolatków</div>
     </div>
-
-    <div class="two-col">
-      <div class="card accent-green" style="background:var(--green-light);">
-        <h3 style="color:var(--green);">✅ Co może jeść</h3>
-        <strong style="font-size:13px;color:var(--green);">Owady:</strong>
-        <ul class="checklist" style="margin-top:8px;">
-          <li>Świerszcze (podstawa diety)</li>
-          <li>Karaczany dubieńskie</li>
-          <li>Larwy mącznika (rzadko — tłuste)</li>
-          <li>Drewnojady (zofobas)</li>
-          <li>Jedwabniki</li>
-        </ul>
-        <strong style="font-size:13px;color:var(--green);margin-top:12px;display:block;">Warzywa i liście:</strong>
-        <ul class="checklist" style="margin-top:8px;">
-          <li>Rukola, endywia, roszponka</li>
-          <li>Liście mlecza, pokrzywy</li>
-          <li>Cykoria, koper włoski</li>
-          <li>Cukinia, dynia, fasolka</li>
-          <li>Maliny, jagody (raz w tygodniu)</li>
-        </ul>
-      </div>
-      <div class="card accent-red" style="background:var(--red-light);">
-        <h3 style="color:var(--red);">❌ Czego nie wolno dawać</h3>
-        <ul class="xlist">
-          <li>Szpinak i szczaw (blokują wapń)</li>
-          <li>Awokado (toksyczne!)</li>
-          <li>Rebarbara (toksyczna!)</li>
-          <li>Dzikie owady (mogą mieć pasożyty)</li>
-          <li>Sezonowe grzyby</li>
-          <li>Jedzenie dla ludzi</li>
-          <li>Citrusy (za kwaśne)</li>
-          <li>Ryby i mięso ssaków</li>
-        </ul>
-      </div>
+    <div class="stat">
+      <span class="num">70%</span>
+      <div class="label">🥗 Warzywa dla dorosłych</div>
     </div>
+  </div>
 
-    <div class="tip">
-      <div class="t-title">💡 Suplementy — mega ważne!</div>
-      <p>Posypuj jedzenie wapniem (bez D3) 4–5 razy w tygodniu i suplementem multiwitaminowym raz w tygodniu. Niedobór wapnia = metaboliczna choroba kości. To jeden z najczęstszych błędów nowych właścicieli!</p>
+  <div class="food-grid">
+    <div class="food-box yes">
+      <h4>✅ Co MOŻE jeść</h4>
+      <p style="font-weight:700;color:var(--green);margin-bottom:8px;">🐛 Owady:</p>
+      <ul class="checklist">
+        <li>Świerszcze (podstawa diety)</li>
+        <li>Karaczany dubieńskie</li>
+        <li>Drewnojady (zofobas)</li>
+        <li>Jedwabniki</li>
+      </ul>
+      <p style="font-weight:700;color:var(--green);margin:14px 0 8px;">🥦 Warzywa:</p>
+      <ul class="checklist">
+        <li>Rukola, endywia, roszponka</li>
+        <li>Liście mlecza i pokrzywy</li>
+        <li>Cukinia, dynia, fasolka</li>
+        <li>Maliny, jagody (raz w tygodniu)</li>
+      </ul>
     </div>
+    <div class="food-box no">
+      <h4>❌ Czego NIE WOLNO dawać!</h4>
+      <ul class="xlist">
+        <li>🥑 Awokado (TOKSYCZNE!)</li>
+        <li>🌿 Rabarbar (TRUJĄCY!)</li>
+        <li>🥬 Szpinak i szczaw (blokują wapń)</li>
+        <li>🍊 Cytrusy (za kwaśne)</li>
+        <li>🐛 Dzikie owady (pasożyty!)</li>
+        <li>🍔 Jedzenie dla ludzi</li>
+        <li>🐟 Ryby i mięso ssaków</li>
+      </ul>
+    </div>
+  </div>
 
-    <h3>Częstotliwość karmienia</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Wiek</th><th>Owady</th><th>Warzywa</th><th>Jak często</th></tr>
-        <tr><td>0–3 miesiące</td><td>80%</td><td>20%</td><td>Owady 3x dziennie, warzywa cały czas</td></tr>
-        <tr><td>3–12 miesięcy</td><td>50%</td><td>50%</td><td>Owady 1–2x dziennie, warzywa cały czas</td></tr>
-        <tr><td>Powyżej roku</td><td>30%</td><td>70%</td><td>Owady 2–3x tygodniowo, warzywa codziennie</td></tr>
+  <div class="tip">
+    <div class="tip-icon">💡</div>
+    <div>
+      <h4>Suplementy — mega ważne!</h4>
+      <p>Posypuj jedzenie <strong>wapniem</strong> 4-5 razy w tygodniu! Bez wapnia agama może zachorować na MBD — bardzo poważną chorobę kości. To jeden z najczęstszych błędów nowych właścicieli!</p>
+    </div>
+  </div>
+
+  <h3>⏰ Jak często karmić?</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Wiek</th><th>Owady</th><th>Warzywa</th><th>Jak często?</th></tr>
+      <tr><td>🥚 0–3 miesiące</td><td>80%</td><td>20%</td><td>Owady 3x dziennie!</td></tr>
+      <tr><td>🦎 3–12 miesięcy</td><td>50%</td><td>50%</td><td>Owady 1-2x dziennie</td></tr>
+      <tr><td>🏆 Powyżej roku</td><td>30%</td><td>70%</td><td>Owady 2-3x w tygodniu</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="dots-divider">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+
+<!-- SEKCJA 4 -->
+<section id="zdrowie">
+  <div class="section-header">
+    <div class="section-emoji">💊</div>
+    <h2>Zdrowie agamy</h2>
+  </div>
+
+  <p>Agamy brodatę są generalnie zdrowe! Ale ważne żebyś umiał rozpoznać czy twój zwierzak jest szczęśliwy i zdrowy. 🔍</p>
+
+  <div class="two-col">
+    <div class="card green">
+      <h3>😊 Zdrowa agama:</h3>
+      <ul class="checklist">
+        <li>Jasny, ładny kolor</li>
+        <li>Otwarte, czujne oczy</li>
+        <li>Aktywna, ruchliwa</li>
+        <li>Chętnie je</li>
+        <li>Kał jest uformowany</li>
+        <li>Gładka skóra</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h3>🚨 Idź do weterynarza!</h3>
+      <ul class="xlist">
+        <li>Nie je przez 2 tygodnie</li>
+        <li>Drżenie i konwulsje</li>
+        <li>Spuchnięta szczęka</li>
+        <li>Biegunka przez 3 dni</li>
+        <li>Wzdęty brzuszek</li>
+        <li>Mrużenie oczu</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>🩺 Najczęstsze choroby</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Choroba</th><th>Objawy</th><th>Dlaczego?</th></tr>
+      <tr><td>💀 MBD (choroba kości)</td><td>Drżenie, miękkie kości</td><td>Brak wapnia i UV!</td></tr>
+      <tr><td>🦷 Zapalenie jamy ustnej</td><td>Śluz, opuchlizna</td><td>Bakterie lub uraz</td></tr>
+      <tr><td>🪱 Pasożyty</td><td>Chudnięcie, biegunka</td><td>Zarażone jedzenie</td></tr>
+      <tr><td>🦎 Retencja linienia</td><td>Stara skóra nie schodzi</td><td>Za suche powietrze</td></tr>
+    </table>
+  </div>
+
+  <div class="tip">
+    <div class="tip-icon">🛁</div>
+    <div>
+      <h4>Liniowanie — kiedy zrzuca skórę!</h4>
+      <p>Agamy zrzucają skórę! Młode co 2-4 tygodnie, dorosłe rzadziej. Podczas linienia mogą być marudne i mniej jeść — to normalne! Możesz pomóc łagodną kąpielą w ciepłej wodzie (30°C, 15 minut) 🛁</p>
+    </div>
+  </div>
+</section>
+
+<div class="dots-divider">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+
+<!-- SEKCJA 5 -->
+<section id="zachowanie">
+  <div class="section-header">
+    <div class="section-emoji">🧠</div>
+    <h2>Zachowanie i język agamy</h2>
+  </div>
+
+  <p>Agamy brodatę mają własny język! Kiedy nauczysz się go rozumieć, będziesz wiedział co czuje twój zwierzak. Supermoc! 🦸</p>
+
+  <div class="signals">
+    <div class="signal s1">
+      <span class="sig-emoji">🖐️</span>
+      <div class="sig-name">Machanie łapką</div>
+      <div class="sig-desc">Kręci łapką w kółko = mówi "hej, jestem przyjacielem!" 🤝</div>
+    </div>
+    <div class="signal s2">
+      <span class="sig-emoji">🤔</span>
+      <div class="sig-name">Kiwanie głową</div>
+      <div class="sig-desc">Szybkie kiwanie = "Ja tu rządzę!" 👑 Wolne = odpowiedź na machanie</div>
+    </div>
+    <div class="signal s3">
+      <span class="sig-emoji">😮</span>
+      <div class="sig-name">Otwarty pysk</div>
+      <div class="sig-desc">Przy lampie = normalnie! Tak reguluje temperaturę jak my się pocimy 🌡️</div>
+    </div>
+    <div class="signal s4">
+      <span class="sig-emoji">🖤</span>
+      <div class="sig-name">Czarna broda</div>
+      <div class="sig-desc">Stres, strach lub zimno. U samców w sezonie — to normalka! 💪</div>
+    </div>
+  </div>
+
+  <div class="fun-fact">
+    <div class="ff-icon">👁️</div>
+    <div class="ff-content">
+      <div class="ff-label">Niesamowite!</div>
+      <p>Agamy mają TRZECIE OKO na czubku głowy! Naprawdę! Nazywa się "ciemieniowe oko" i wyczuwa zmiany w świetle. Dzięki temu wiedzą kiedy jest dzień, a kiedy noc! 🌞🌙</p>
+    </div>
+  </div>
+
+  <h3>⏰ Plan dnia agamy</h3>
+  <div class="schedule">
+    <div class="sched-block sb-sleep"><span class="sb-icon">😴</span><div class="sb-time">22:00–7:00</div><div class="sb-name">Śpi</div></div>
+    <div class="sched-block sb-wake"><span class="sb-icon">🥱</span><div class="sb-time">7:00–9:00</div><div class="sb-name">Budzik!</div></div>
+    <div class="sched-block sb-bask"><span class="sb-icon">🔥</span><div class="sb-time">9:00–11:00</div><div class="sb-name">Wygrzewa się</div></div>
+    <div class="sched-block sb-active"><span class="sb-icon">🏃</span><div class="sb-time">11:00–15:00</div><div class="sb-name">Aktywna!</div></div>
+    <div class="sched-block sb-bask"><span class="sb-icon">🔥</span><div class="sb-time">15:00–19:00</div><div class="sb-name">Wygrzewa się</div></div>
+    <div class="sched-block sb-sleep"><span class="sb-icon">😴</span><div class="sb-time">19:00–22:00</div><div class="sb-name">Zasypia</div></div>
+  </div>
+
+  <h3>🤝 Jak oswoić agamę? Krok po kroku!</h3>
+  <div class="taming-steps">
+    <div class="tame-step">
+      <div class="step-num">1</div>
+      <div class="step-text"><strong>Tydzień 1:</strong> Tylko patrz! Nie bierz, nie dotykaj. Daj agamie przyzwyczaić się do nowego domu i do twojego zapachu.</div>
+      <div class="step-icon">👀</div>
+    </div>
+    <div class="tame-step">
+      <div class="step-num">2</div>
+      <div class="step-text"><strong>Tygodnie 2-3:</strong> Wkładaj rękę do terrarium i dawaj jedzenie prosto z palców. Niech agama cię powącha!</div>
+      <div class="step-icon">🤚</div>
+    </div>
+    <div class="tame-step">
+      <div class="step-num">3</div>
+      <div class="step-text"><strong>Tygodnie 4-6:</strong> Pierwsze wzięcie na krótko — 5-10 minut. Spokojne ruchy, nie zaciskaj dłoni!</div>
+      <div class="step-icon">🦎</div>
+    </div>
+    <div class="tame-step">
+      <div class="step-num">4</div>
+      <div class="step-text"><strong>Miesiąc 2+:</strong> Agama jest oswojona! Możesz ją brać, nosić i ona będzie siedzieć spokojnie na tobie 🎉</div>
+      <div class="step-icon">🎉</div>
+    </div>
+  </div>
+</section>
+
+<div class="dots-divider">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
+
+<!-- SEKCJA 6 -->
+<section id="hodowla">
+  <div class="section-header">
+    <div class="section-emoji">📋</div>
+    <h2>Zanim kupisz agamę!</h2>
+  </div>
+
+  <div class="warning">
+    <div class="warning-icon">💰</div>
+    <div>
+      <h4>To nie jest tani zwierzak!</h4>
+      <p>Zakup agamy to dopiero początek! Terrarium, lampy, owady co tydzień, weterynarz... To może kosztować <strong>200-500 zł miesięcznie</strong>. Najpierw porozmawiaj z rodzicami i upewnij się, że się zgadzają!</p>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card orange">
+      <h3>💰 Koszt na start</h3>
+      <table style="width:100%;font-size:14px;">
+        <tr><td style="padding:4px 0;color:var(--muted);">Agama</td><td style="font-weight:800;">200–600 zł</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);">Terrarium</td><td style="font-weight:800;">300–800 zł</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);">Lampy</td><td style="font-weight:800;">150–400 zł</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);">Dekoracje</td><td style="font-weight:800;">100–300 zł</td></tr>
+        <tr><td style="padding:4px 0;"><strong>🏆 RAZEM</strong></td><td style="font-weight:800;color:var(--orange);">750–2100 zł!</td></tr>
       </table>
     </div>
-  </section>
-
-  <!-- SEKCJA 4: ZDROWIE -->
-  <section id="zdrowie">
-    <div class="section-divider"></div>
-    <h2><span class="icon">💊</span> Zdrowie i choroby</h2>
-    <p>Agamy brodatę są generalnie zdrowe, ale mogą zachorować jeśli warunki są złe. Naucz się rozpoznawać sygnały!</p>
-
-    <div class="card-grid">
-      <div class="card accent-green">
-        <h3>✅ Zdrowa agama wygląda tak:</h3>
-        <ul class="checklist">
-          <li>Jasny, żywy kolor</li>
-          <li>Otwarte, czujne oczy</li>
-          <li>Aktywna, reaguje na ruch</li>
-          <li>Regularnie je i pije</li>
-          <li>Kał jest uformowany</li>
-          <li>Skóra gładka bez grudek</li>
-        </ul>
-      </div>
-      <div class="card accent-red">
-        <h3>🚨 Idź do weterynarza gdy:</h3>
-        <ul class="xlist">
-          <li>Nie je przez ponad 2 tygodnie</li>
-          <li>Drżenie i konwulsje</li>
-          <li>Opuchlizna szczęki</li>
-          <li>Biegunka ponad 3 dni</li>
-          <li>Wzdęcie brzucha</li>
-          <li>Mrużenie oczu</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3>Najczęstsze choroby</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Choroba</th><th>Objawy</th><th>Przyczyna</th></tr>
-        <tr><td>MBD (choroba kości)</td><td>Drżenie, miękkie kości, trudności z chodzeniem</td><td>Brak wapnia/UV</td></tr>
-        <tr><td>Zapalenie jamy ustnej (rot)</td><td>Śluz, ropna wydzielina, opuchlizna</td><td>Bakterie, urazy</td></tr>
-        <tr><td>Pasożyty wewnętrzne</td><td>Chudnięcie, biegunka, osłabienie</td><td>Zarażone jedzenie</td></tr>
-        <tr><td>Adenovirus (ABD)</td><td>Drżenie, utrata koordynacji, "śmiertelna" choroba</td><td>Wirus, bardzo zaraźliwy</td></tr>
-        <tr><td>Retencja linienia</td><td>Stara skóra nie schodzi — szczególnie na palcach</td><td>Za niska wilgotność</td></tr>
+    <div class="card blue">
+      <h3>📅 Miesięczne koszty</h3>
+      <table style="width:100%;font-size:14px;">
+        <tr><td style="padding:4px 0;color:var(--muted);">🐛 Owady</td><td style="font-weight:800;">50–150 zł</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);">🥦 Warzywa</td><td style="font-weight:800;">30–80 zł</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);">⚡ Prąd</td><td style="font-weight:800;">30–60 zł</td></tr>
+        <tr><td style="padding:4px 0;color:var(--muted);">🏥 Weterynarz</td><td style="font-weight:800;">0–200 zł</td></tr>
+        <tr><td style="padding:4px 0;"><strong>🏆 RAZEM</strong></td><td style="font-weight:800;color:var(--blue);">110–490 zł!</td></tr>
       </table>
     </div>
+  </div>
 
-    <div class="tip">
-      <div class="t-title">💡 Liniowanie</div>
-      <p>Agamy linieją regularnie — mlode co 2–4 tygodnie, dorosłe raz na kilka miesięcy. Podczas linienia mogą być drażliwe i mniej jeść. Możesz im pomóc łagodną kąpielą w ciepłej wodzie (ok. 30°C, 15 minut).</p>
+  <h3>🛒 Skąd kupić agamę?</h3>
+  <ul class="checklist">
+    <li><strong>👨‍🌾 Hodowca</strong> — Najlepsza opcja! Znasz historię zwierzęcia, jest zdrowe i oswojone</li>
+    <li><strong>🎪 Giełda gadów</strong> — Możesz zobaczyć wiele agam i porównać</li>
+    <li><strong>🏪 Dobry sklep zoologiczny</strong> — Sprawdź czy warunki są dobre!</li>
+  </ul>
+  <ul class="xlist" style="margin-top:14px;">
+    <li>❗ OLX/Allegro bez sprawdzenia — ryzyko chorego zwierzęcia!</li>
+    <li>❗ Sklepy z kiepskimi warunkami — agama może być stresowana od urodzenia</li>
+  </ul>
+
+  <div class="tip">
+    <div class="tip-icon">🔍</div>
+    <div>
+      <h4>Jak wybrać zdrową agamę?</h4>
+      <p>Szukaj aktywnej agamy z otwartymi oczami. Poproś sprzedawcę żeby dał owada — zdrowa agama zje go od razu! Sprawdź czy kończyny są proste, czy nie ma wydzieliny z nosa i czy ogon jest prosty.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- SEKCJA 5: ZACHOWANIE -->
-  <section id="zachowanie">
-    <div class="section-divider"></div>
-    <h2><span class="icon">🧠</span> Zachowanie i komunikacja</h2>
-    <p>Agamy brodatę mają bardzo bogatą mowę ciała. Kiedy zrozumiesz ich sygnały, naprawdę będziesz rozumieć co czują!</p>
+<div class="dots-divider">
+  <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+</div>
 
-    <div class="card-grid">
-      <div class="card accent-orange">
-        <h3>🖐️ Machanie łapą</h3>
-        <p>Powolne, okrężne machanie jedną łapą to sygnał submisji — agama mówi "nie jestem zagrożeniem". Robią to głównie do innych agam, ale też do ludzi i do odbicia w lustrze!</p>
+<!-- SEKCJA 7 QUIZ -->
+<section id="quiz">
+  <div class="section-header">
+    <div class="section-emoji">🎯</div>
+    <h2>Quiz — Sprawdź się!</h2>
+  </div>
+
+  <p>Przeczytałeś wszystko? Super! 🎉 Teraz czas sprawdzić ile zapamiętałeś. Masz 5 pytań — dasz radę!</p>
+
+  <div class="quiz-wrapper">
+    <div class="quiz-header">
+      <span class="quiz-icon">⭐</span>
+      <h3>Quiz: Agama Brodata!</h3>
+    </div>
+
+    <div id="quiz-game">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
       </div>
-      <div class="card accent-blue">
-        <h3>💪 Kiwanie głową</h3>
-        <p>Szybkie kiwanie głową = dominacja lub sygnał godowy. Wolne kiwanie = odpowiedź na machanie. U samców w sezonie godowym może być bardzo intensywne.</p>
-      </div>
-      <div class="card accent-green">
-        <h3>😊 Otwarta pysk</h3>
-        <p>Agama z otwartym pyskiem przy lampie grzewczej — to normalne! Tak reguluje temperaturę. Jeśli otwiera pysk ze strachu albo agresji, widać napięcie całego ciała.</p>
-      </div>
-      <div class="card accent-red">
-        <h3>🖤 Czarna broda</h3>
-        <p>Ciemna lub czarna broda oznacza stres, strach, agresję albo zimno. W sezonie godowym samce mają permanentnie ciemną brodę. Nie martw się — to normalne.</p>
-      </div>
+      <div class="q-number" id="q-number">Pytanie 1 z 5</div>
+      <div class="q-text" id="q-text">Ładowanie pytania...</div>
+      <div class="q-options" id="q-options"></div>
+      <div class="q-feedback" id="q-feedback"></div>
+      <button class="q-next" id="q-next" onclick="nextQuestion()">Następne pytanie →</button>
     </div>
 
-    <div class="fact-box">
-      <div class="label">Niesamowite!</div>
-      <p>Agamy brodatę mają "trzecie oko" — czuły punkt na czubku głowy (ciemieniowe oko) który wykrywa zmiany w oświetleniu. Dzięki temu wiedzą kiedy jest dzień/noc i regulują rytm dobowy.</p>
+    <div class="quiz-score" id="quiz-score">
+      <span class="score-emoji" id="score-emoji">🎉</span>
+      <div class="score-text" id="score-text">Wynik: 0/5</div>
+      <div class="score-desc" id="score-desc">Świetna robota!</div>
+      <button class="quiz-restart" onclick="restartQuiz()">🔄 Zagraj jeszcze raz!</button>
     </div>
-
-    <h3>Aktywność w ciągu dnia</h3>
-    <div class="phases">
-      <div class="phase ph-sleep"><div class="ph-time">22:00–7:00</div><div class="ph-name">Sen</div></div>
-      <div class="phase ph-wake"><div class="ph-time">7:00–9:00</div><div class="ph-name">Przebudzenie</div></div>
-      <div class="phase ph-bask"><div class="ph-time">9:00–11:00</div><div class="ph-name">Bazowanie</div></div>
-      <div class="phase ph-active"><div class="ph-time">11:00–15:00</div><div class="ph-name">Aktywność</div></div>
-      <div class="phase ph-bask"><div class="ph-time">15:00–19:00</div><div class="ph-name">Bazowanie</div></div>
-      <div class="phase ph-sleep"><div class="ph-time">19:00–22:00</div><div class="ph-name">Wyciszenie</div></div>
-    </div>
-
-    <h3>Oswoienie — jak budować zaufanie?</h3>
-    <div class="activity-bar">
-      <div class="ab-label"><span>Tydzień 1: obserwacja, brak brania</span><span style="color:var(--orange)">⬛⬛⬜⬜⬜</span></div>
-    </div>
-    <div class="activity-bar">
-      <div class="ab-label"><span>Tydzień 2-3: ręka w terrarium, jedzenie z ręki</span><span style="color:var(--orange)">⬛⬛⬛⬜⬜</span></div>
-    </div>
-    <div class="activity-bar">
-      <div class="ab-label"><span>Tydzień 4-6: pierwsze branie na krótko</span><span style="color:var(--orange)">⬛⬛⬛⬛⬜</span></div>
-    </div>
-    <div class="activity-bar">
-      <div class="ab-label"><span>Miesiąc 2+: swobodne branie, spacery</span><span style="color:var(--orange)">⬛⬛⬛⬛⬛</span></div>
-    </div>
-  </section>
-
-  <!-- SEKCJA 6: HODOWLA -->
-  <section id="hodowla">
-    <div class="section-divider"></div>
-    <h2><span class="icon">📋</span> Zanim kupisz — ważne info</h2>
-
-    <div class="warning">
-      <div class="w-title">⚠️ To nie jest tani zwierzak!</div>
-      <p>Zakup agamy to dopiero początek kosztów. Terrarium, lampy, weterynarze, żywe owady co tydzień — to może być 200–500 zł miesięcznie. Upewnij się że rodziców na to stać i się zgadzają!</p>
-    </div>
-
-    <div class="card-grid">
-      <div class="card accent-orange">
-        <h3>💰 Koszty startowe (szacunkowe)</h3>
-        <table style="width:100%;font-size:13px;">
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Agama (hodowla)</td><td><strong>200–600 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Terrarium 120×60×60</td><td><strong>300–800 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Lampy (grzewcza + UVB)</td><td><strong>150–400 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Dekoracje, wyposażenie</td><td><strong>100–300 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);"><strong>Razem start</strong></td><td><strong>750–2100 zł</strong></td></tr>
-        </table>
-      </div>
-      <div class="card accent-blue">
-        <h3>📅 Koszty miesięczne</h3>
-        <table style="width:100%;font-size:13px;">
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Żywe owady</td><td><strong>50–150 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Warzywa i suplementy</td><td><strong>30–80 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Prąd (lampy)</td><td><strong>30–60 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);">Weterynarz (średnio)</td><td><strong>0–200 zł</strong></td></tr>
-          <tr><td style="padding:3px 0;color:var(--text-muted);"><strong>Razem miesięcznie</strong></td><td><strong>110–490 zł</strong></td></tr>
-        </table>
-      </div>
-    </div>
-
-    <h3>Skąd kupić agamę?</h3>
-    <ul class="checklist">
-      <li><strong>Hodowca (najlepsza opcja)</strong> — znasz historię zwierzęcia, jest zdrowe, oswoione</li>
-      <li><strong>Giełda gadów</strong> — możesz zobaczyć wiele osobników naraz, negocjować cenę</li>
-      <li><strong>Zaufane sklepy zoologiczne</strong> — upewnij się że mają odpowiednie warunki</li>
-    </ul>
-    <ul class="xlist" style="margin-top:12px;">
-      <li>OLX/Allegro bez sprawdzenia hodowcy — ryzyko chorób i złych warunków</li>
-      <li>Sklepy petshop z złymi warunkami — zwierzę może być stresowane od urodzenia</li>
-    </ul>
-
-    <div class="tip">
-      <div class="t-title">💡 Jak wybrać zdrowego osobnika?</div>
-      <p>Szukaj aktywnej agamy z otwartymi oczami, prostymi kończynami (nie drżą), bez wydzieliny z nosa i oczu. Poproś o zjedzenie owada przy tobie — zdrowa agama zrobi to chętnie. Sprawdź też czy ogon jest prosty (bez oznak złamanego/zagojenia).</p>
-    </div>
-  </section>
-
-  <!-- SEKCJA 7: QUIZ -->
-  <section id="quiz">
-    <div class="section-divider"></div>
-    <h2><span class="icon">🎯</span> Sprawdź swoją wiedzę!</h2>
-    <p>Przeczytałeś wszystko? Czas na test. 5 pytań o agamach brodatych — zobaczmy ile pamiętasz!</p>
-
-    <div class="quiz-card">
-      <h3>Quiz: Agama Brodata</h3>
-      <div id="quiz-container">
-        <div class="quiz-q" id="q-text"></div>
-        <div class="quiz-options" id="q-options"></div>
-        <div class="quiz-feedback" id="q-feedback"></div>
-        <button class="quiz-next" id="q-next" onclick="nextQuestion()">Następne pytanie →</button>
-      </div>
-      <div id="quiz-score"></div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <p>Stworzono z 🦎 dla wszystkich przyszłych właścicieli agam brodatych</p>
+  <span class="footer-emoji">🦎</span>
+  <p style="color:rgba(255,255,255,0.8);font-size:1.1rem;font-weight:800;">Stworzono z ❤️ dla wszystkich miłośników agam brodatych!</p>
   <p style="margin-top:8px;">Pamiętaj: każda agama jest inna — obserwuj swojego zwierzaka i ucz się od niego!</p>
-  <p style="margin-top:12px; font-size:11px; color:rgba(255,255,255,0.3);">Poradnik edukacyjny · <strong>Pogona vitticeps</strong></p>
+  <p style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.3);">Poradnik edukacyjny · Pogona vitticeps 🌍</p>
 </footer>
 
 <script>
 const questions = [
   {
     q: "Jaka temperatura powinna być w strefie bazowania agamy brodatej?",
-    opts: ["20-25°C", "30-35°C", "40-45°C", "50-55°C"],
+    opts: ["20–25°C ❄️", "30–35°C 🌤️", "40–45°C 🔥", "50–55°C 💀"],
     correct: 2,
-    explain: "Strefa gorąca (bazowanie) powinna mieć 40-45°C. To tam agama się wygrzewa i trawi pokarm!"
+    emoji: "🔥",
+    explain: "Strefa gorąca musi mieć 40–45°C! Tu agama wygrzewa się i trawi jedzenie. Bez tej temperatury jedzenie zostaje w brzuchu!"
   },
   {
     q: "Dlaczego agama brodata potrzebuje lampy UVB?",
-    opts: ["Żeby lepiej widzieć kolory", "Żeby produkować witaminę D3", "Żeby wygrzewać ciało", "Żeby regulować zachowanie"],
+    opts: ["Żeby widzieć kolory 🎨", "Żeby produkować witaminę D3 ☀️", "Żeby wygrzewać ciało 🔥", "Żeby spać lepiej 😴"],
     correct: 1,
-    explain: "Lampa UVB jest niezbędna do produkcji witaminy D3, która z kolei pozwala wchłaniać wapń. Bez niej agama zachoruje na MBD — chorobę metaboliczną kości."
+    emoji: "☀️",
+    explain: "Lampa UVB jest niezbędna do produkcji witaminy D3, która pozwala wchłaniać wapń. Bez niej agama zachoruje na MBD — straszną chorobę kości!"
   },
   {
-    q: "Co oznacza gdy agama wolno kręci jedną łapą w kółko?",
-    opts: ["Jest głodna", "Chce wyjść z terrarium", "Sygnalizuje brak zagrożenia (submisja)", "Jest chora"],
+    q: "Co oznacza gdy agama powoli kręci jedną łapką w kółko?",
+    opts: ["Jest głodna 🍽️", "Chce wyjść 🚪", "Mówi 'jestem przyjacielem!' 🤝", "Jest chora 🤒"],
     correct: 2,
-    explain: "Machanie łapą to sygnał submisji — agama mówi 'hej, nie jestem zagrożeniem!'. Robią to do innych agam i do swoich właścicieli."
-  },
-  {
-    q: "Czego NIE wolno dawać agamie brodatej?",
-    opts: ["Rukola", "Świerszcze", "Awokado", "Cukinia"],
-    correct: 2,
-    explain: "Awokado jest TOKSYCZNE dla agam! Zawiera persynę — substancję szkodliwą dla gadów. Nigdy nie podawaj awokado swojej agamie."
-  },
-  {
-    q: "Jak zmienia się dieta agamy brodatej z wiekiem?",
-    opts: [
-      "Zawsze 50% owady, 50% warzywa",
-      "Młode jedzą głównie owady, dorosłe głównie warzywa",
-      "Dorosłe jedzą tylko mięso",
-      "Dieta nie zmienia się z wiekiem"
-    ],
-    correct: 1,
-    explain: "Młode agamy potrzebują dużo białka (80% owadów) do wzrostu. Dorosłe są bardziej roślinożerne — 70% ich diety to warzywa i liście. Ważne żeby dostosować dietę do wieku!"
-  }
-];
-
-let current = 0;
-let score = 0;
-let answered = false;
-
-function loadQuestion() {
-  const q = questions[current];
-  document.getElementById('q-text').textContent = `Pytanie ${current+1}/5: ${q.q}`;
-  const opts = document.getElementById('q-options');
-  opts.innerHTML = '';
-  q.opts.forEach((opt, i) => {
-    const b
+    emoji: "🖐️",
+    explain: "Machanie łapką to sygnał submisji — agama mówi 'hej, nie jestem zagrożeniem!'. Robią to do innych agam i do swoich właścicieli. Takie
